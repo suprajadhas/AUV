@@ -1,0 +1,37 @@
+{
+  "source": "images\\0001.png",
+  "weights": "models\\checkpoints\\trained_model.pth",
+  "onnx": {
+    "detection_count": null,
+    "inference_time_ms": null,
+    "detections": [],
+    "error": "onnxruntime not available for Python 3.15"
+  },
+  "confidence": 0.5,
+  "image_size": [
+    1280,
+    720
+  ],
+  "resize": 800,
+  "onnxruntime_available": false,
+  "pytorch": {
+    "detection_count": 1,
+    "inference_time_ms": 1643.806,
+    "detections": [
+      {
+        "label": "gate",
+        "score": 0.9993797540664673,
+        "box": [
+          400.87,
+          341.18,
+          1071.33,
+          717.71
+        ]
+      }
+    ]
+  },
+  "comparison": {
+    "skipped": true,
+    "reason": "onnxruntime not available for Python 3.15"
+  }
+}

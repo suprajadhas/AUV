@@ -1,0 +1,11 @@
+.conda/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+env/
+.ipynb_checkpoints/
+.DS_Store
+*.log

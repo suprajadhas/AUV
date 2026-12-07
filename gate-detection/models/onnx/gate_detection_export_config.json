@@ -1,0 +1,52 @@
+{
+  "checkpoint": "C:\\Users\\Lenovo\\Desktop\\AUV\\gate-detection\\models\\checkpoints\\trained_model.pth",
+  "output": "C:\\Users\\Lenovo\\Desktop\\AUV\\gate-detection\\models\\onnx\\gate_detection.onnx",
+  "opset": 13,
+  "imgsz": 800,
+  "max_detections": 100,
+  "labels": [
+    "gate"
+  ],
+  "architecture": "Detecto / Faster R-CNN ResNet-50 FPN",
+  "input": {
+    "name": "input",
+    "shape": [
+      1,
+      3,
+      800,
+      800
+    ],
+    "dtype": "float32",
+    "note": "raw RGB 0..255 float, model normalizes internally. Fixed 800x800 input (TorchScript trace bakes in shape)."
+  },
+  "outputs": {
+    "boxes": {
+      "shape": "[N, 4]",
+      "note": "(x1, y1, x2, y2) input-image coords"
+    },
+    "scores": {
+      "shape": "[N,]"
+    },
+    "labels": {
+      "shape": "[N,]",
+      "note": "Detecto label index (0 = gate)"
+    },
+    "num": {
+      "shape": "[1,]",
+      "note": "number of valid detections"
+    }
+  },
+  "dynamic_axes": false,
+  "limitations": [
+    "Input size is fixed at 800x800 (TorchScript tracer bakes in dummy input shape)",
+    "ONNX \"num\" output is traced as constant (use boxes.shape[0] in consumer code instead)",
+    "Fixed 800x800 input distorts non-square aspect ratios; scale boxes from 800x800 back to original",
+    "ONNX Runtime requires Python 3.11 or 3.12 (no wheels for Python 3.13+)"
+  ],
+  "postprocessing_outside_onnx": [
+    "Resize input image to exactly 800x800 and convert to RGB float [0,1]",
+    "Scale output boxes from 800x800 space back to original image resolution (separate x and y scales)",
+    "Filter detections by confidence threshold",
+    "Compute num_detections from boxes.shape[0] (not from ONNX \"num\" output)"
+  ]
+}
