@@ -1,0 +1,85 @@
+{
+  "source": "gate-detection/images/0001.png",
+  "weights": "gate-detection/models/checkpoints/trained_model.pth",
+  "onnx": {
+    "detection_count": 1,
+    "raw_num_detections": 1,
+    "inference_time_ms": 2810.398,
+    "detections": [
+      {
+        "label": "gate",
+        "score": 0.9986,
+        "box": [
+          353.81,
+          327.82,
+          1076.15,
+          719.22
+        ]
+      }
+    ]
+  },
+  "confidence": 0.5,
+  "image_size": [
+    1280,
+    720
+  ],
+  "resize": 800,
+  "onnxruntime_available": true,
+  "pytorch": {
+    "detection_count": 1,
+    "inference_time_ms": 4199.886,
+    "detections": [
+      {
+        "label": "gate",
+        "score": 0.9993797540664673,
+        "box": [
+          400.87,
+          341.18,
+          1071.33,
+          717.71
+        ]
+      }
+    ]
+  },
+  "comparison": {
+    "count_match": true,
+    "count_diff": 0,
+    "matched_count": 1,
+    "matched": [
+      {
+        "pytorch": {
+          "label": "gate",
+          "score": 0.9993797540664673,
+          "box": [
+            400.87,
+            341.18,
+            1071.33,
+            717.71
+          ]
+        },
+        "onnx": {
+          "label": "gate",
+          "score": 0.9986,
+          "box": [
+            353.81,
+            327.82,
+            1076.15,
+            719.22
+          ]
+        },
+        "iou": 0.8929,
+        "score_diff": 0.0008,
+        "box_diff": [
+          47.06,
+          13.36,
+          4.82,
+          1.51
+        ],
+        "label_match": true
+      }
+    ],
+    "inference_time_ratio": 0.669,
+    "note": "Small numerical differences expected due to floating-point computation."
+  },
+  "all_close": true
+}
