@@ -1,5 +1,5 @@
 {
-  "onnx_path": "models\\onnx\\gate_detection.onnx",
+  "onnx_path": "gate-detection/models/onnx/gate_detection.onnx",
   "file_exists": true,
   "file_size_bytes": 165727690,
   "onnx_load": true,
@@ -67,7 +67,7 @@
   ],
   "errors": [],
   "warnings": [],
-  "inference_time_ms": 665.882,
+  "inference_time_ms": 2783.383,
   "all_onnx_checks_passed": true,
   "all_checks_passed": true
 }
